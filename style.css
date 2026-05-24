@@ -737,7 +737,33 @@ body {
     color: #9aaec4;
 }
 
+/* --- Footer Logo Alignment Layout Styles --- */
+.footer-logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
 
+.footer-logo {
+    height: 50px;
+    width: 50px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: transparent; 
+}
+
+/* Resets margin on heading so it lines up with logo center line */
+.footer-logo-col h4 {
+    margin-bottom: 0 !important;
+}
+
+/* Ensures layout stays centered gracefully on standard mobile viewports */
+@media (max-width: 768px) {
+    .footer-logo-wrapper {
+        justify-content: center;
+    }
+}
 
 /* --- Responsive Media Queries --- */
 @media (max-width: 992px) {
