@@ -49,3 +49,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+
+// Gallery Expand / Collapse Logic
+const toggleBtn = document.getElementById('toggle-gallery-btn');
+const hiddenItems = document.querySelectorAll('.gallery-item.hidden');
+
+if (toggleBtn && hiddenItems.length > 0) {
+    toggleBtn.addEventListener('click', () => {
+        const isExpanding = toggleBtn.textContent === 'View More';
+        
+        hiddenItems.forEach(item => {
+            if (isExpanding) {
+                item.classList.add('fade-in');
+            } else {
+                item.classList.remove('fade-in');
+            }
+        });
+
+        // Toggle button text display state
+        toggleBtn.textContent = isExpanding ? 'View Less' : 'View More';
+        
+        // Optional smooth scroll focus adjustment back to the top of the gallery when collapsing
+        if (!isExpanding) {
+            document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+}
